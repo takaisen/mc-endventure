@@ -250,27 +250,22 @@
         </li>
         <li>
           <div class="step-title">パックをインポートする</div>
-          <div>左上の <code>インスタンスを追加</code> → <code>ZIP からインポート</code> を開き、ダウンロードした ZIP ファイルを選ぶか、上の「Prism インポート用 URL」を貼り付けて <strong>OK</strong> を押します（ZIP をウィンドウへ直接ドラッグ＆ドロップしても OK）。</div>
+          <div>左上の <code>インスタンスを追加</code> → <code>ZIP からインポート</code> を開き、ダウンロードした ZIP ファイルを選ぶか、上の「Prism インポート用 URL」を貼り付けて <strong>OK</strong> を押します（ZIP をウィンドウへ直接ドラッグ＆ドロップしても OK）。必要な Mod（<code>noapotheosisnames-1.0.1.jar</code> は同梱済み）がすべて自動で揃います。</div>
         </li>
         <li>
-          <div class="step-title">Mod の自動取得完了を待つ（手動ダウンロード不要）</div>
-          <div>以前は <code>noapotheosisnames-1.0.1.jar</code> のみ CurseForge 側の制限で手動ダウンロードが必要でしたが、MIT ライセンスに基づき本 ZIP に同梱済みのため、<strong>手動ダウンロードなしでそのまま自動インポートが完了します</strong>。</div>
-        </li>
-        <li>
-          <div class="step-title">Java とメモリ設定を確認する</div>
-          <div>追加されたインスタンスを右クリック → <code>編集</code> → <code>設定</code> → <code>Java</code> を開き、以下を設定します。
-            <div class="tip">
-              ・<strong>Java バージョン</strong>：<strong>Java 21</strong>（Prism Launcher の自動ダウンロードで OK）<br>
-              ・<strong>メモリ割り当て</strong>：最小 <code>2048 MiB</code> 〜 最大 <strong><code>6144 MiB</code></strong> 推奨<br>
-              ・PC の総メモリが 32 GB 以上でシェーダーを使う場合は最大 <code>8192 MiB</code> にすると快適です。
-            </div>
-          </div>
-        </li>
-        <li>
-          <div class="step-title">サーバーへ接続する</div>
-          <div>ゲームを起動したら <code>マルチプレイ</code> → <code>サーバーを追加</code> を開き、<strong>管理者から案内されたサーバーアドレス</strong>を入力して参加してください。</div>
+          <div class="step-title">起動してサーバーへ接続する</div>
+          <div>Java 21 と推奨メモリ（<code>6144 MiB</code>）は自動設定されます。そのまま起動し、<code>マルチプレイ</code> → <code>サーバーを追加</code> から<strong>管理者から案内されたサーバーアドレス</strong>を入力して参加してください。</div>
         </li>
       </ol>
+      <details style="margin-top:14px;">
+        <summary>もしもうまく起動しない場合・シェーダーを使いたい場合（Java / メモリ手動確認）</summary>
+        <div class="tip" style="margin-top:10px;">
+          通常は変更不要ですが、起動エラーが出る場合やシェーダーを有効にしたい場合は、インスタンスを右クリック → <code>編集</code> → <code>設定</code> → <code>Java</code> から以下を確認してください。<br>
+          ・<strong>Java バージョン</strong>：<strong>Java 21</strong>（Prism Launcher の自動ダウンロードが有効なら自動で選ばれます）<br>
+          ・<strong>メモリ割り当て</strong>：最小 <code>512〜2048 MiB</code> 〜 最大 <strong><code>6144 MiB</code></strong>（<code>manifest.json</code> から自動設定済み）<br>
+          ・PC の総メモリが 32 GB 以上でシェーダー（Iris）を使う場合は、最大メモリを <strong><code>8192 MiB</code></strong> に増やすと快適です。
+        </div>
+      </details>
     </section>
 
     <section class="card">
