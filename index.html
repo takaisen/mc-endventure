@@ -237,7 +237,7 @@
       <div class="copied" id="copyStatus" aria-live="polite"></div>
       <div class="meta-box">
         <div><strong>Import URL:</strong> <span id="packUrl">https://takaisen.github.io/mc-endventure/Create-Chronicles-The-Endventure-2.0.0-Lite-Prism.zip</span></div>
-        <div style="margin-top:4px;"><strong>SHA-256:</strong> 9e5b59e04d47fc15b0fccbf8084687c971ef611ca7844f6447e50a3f222cca49</div>
+        <div style="margin-top:4px;"><strong>SHA-256:</strong> 21f7206e4552379ac2f3f268b841eb33238b63fa73403d719c637ffcbf8ecb7d</div>
       </div>
     </section>
 
@@ -253,8 +253,8 @@
           <div>左上の <code>インスタンスを追加</code> → <code>ZIP からインポート</code> を開き、ダウンロードした ZIP ファイルを選ぶか、上の「Prism インポート用 URL」を貼り付けて <strong>OK</strong> を押します（ZIP をウィンドウへ直接ドラッグ＆ドロップしても OK）。</div>
         </li>
         <li>
-          <div class="step-title">手動ダウンロード案内が出た場合（CurseForge の仕様）</div>
-          <div>一部の Mod でサードパーティ API ダウンロードが無効になっている場合、「手動ダウンロードが必要な Mod」画面が表示されます。<strong>「見つからないリンクを開く（Open Missing Links）」</strong> を押してブラウザでダウンロードし、そのまま <strong>OK</strong> を押すと自動で取り込まれます。</div>
+          <div class="step-title">Mod の自動取得完了を待つ（手動ダウンロード不要）</div>
+          <div>以前は <code>noapotheosisnames-1.0.1.jar</code> のみ CurseForge 側の制限で手動ダウンロードが必要でしたが、MIT ライセンスに基づき本 ZIP に同梱済みのため、<strong>手動ダウンロードなしでそのまま自動インポートが完了します</strong>。</div>
         </li>
         <li>
           <div class="step-title">Java とメモリ設定を確認する</div>
@@ -287,6 +287,7 @@
           <li><strong>Sound Physics Remastered 初期値</strong>：<code>OFF</code>（3D音響レイトレーシング負荷を削減）</li>
           <li><strong>What Are They Up To (watut)</strong>：GUI画面キャプチャ・マウス座標送信・GUIアニメーションを初期値 <code>OFF</code>（通信量＆CPU削減）</li>
           <li><strong>Flywheel / Subtle Effects</strong>：<code>lightSmoothness = "TRI_LINEAR"</code>・パーティクル描画距離 <code>3</code>・落ち葉残留/溶岩発光粒子の軽量化</li>
+          <li><strong>手動DL不要化</strong>：<code>noapotheosisnames-1.0.1.jar</code>（MIT License / Hamderber）を <code>overrides/mods/</code> に同梱（ライセンス全文は <code>overrides/LICENSES/NoApotheosisNames-MIT-LICENSE.txt</code>）</li>
           <li><strong>その他</strong>：配布元の宣伝用 <code>servers.dat</code> を削除</li>
         </ul>
       </details>
