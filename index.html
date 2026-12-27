@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Chronicles: The Endventure 2.0.0（軽量化版）導入ガイド</title>
+  <style>
+    :root {
+      --bg: #141210;
+      --bg-card: #1f1b17;
+      --bg-soft: #2a241e;
+      --border: #3d342a;
+      --text: #f3ece2;
+      --muted: #b8aa98;
+      --accent: #e59a38;
+      --accent-hover: #f2ae52;
+      --accent-soft: rgba(229, 154, 56, 0.14);
+      --ok: #5bc77f;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #271f17 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(229, 154, 56, 0.35);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.25;
+      color: #fff6ea;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .cta-card {
+      border-color: rgba(229, 154, 56, 0.45);
+      background: linear-gradient(160deg, #282118 0%, #1f1b17 100%);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #1b140b;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: #fff; }
+    .meta-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .meta-box strong { color: var(--text); }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      color: #ffd79e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    ol.steps {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+    ol.steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 12px 14px 12px 50px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    ol.steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #1a1309;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+    .step-title {
+      font-weight: 700;
+      color: #fff6ea;
+      margin-bottom: 4px;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.92em;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #ffd79e;
+    }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    .tip {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      color: #f3e4cf;
+    }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 10px 14px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #ffd79e;
+    }
+    ul.diff-list {
+      margin: 12px 0 4px;
+      padding-left: 20px;
+    }
+    ul.diff-list li { margin-bottom: 6px; }
+    .copied {
+      color: var(--ok);
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 20px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge-row">
+        <span class="badge">Minecraft 1.21.1</span>
+        <span class="badge">NeoForge 21.1.229</span>
+        <span class="badge">Java 21</span>
+        <span class="badge">320 Mods</span>
+      </div>
+      <h1>Create Chronicles: The Endventure 2.0.0（軽量化版）</h1>
+      <p class="subtitle">Prism Launcher 配布パック ダウンロード ＆ 導入ガイド（公式 2.0.0 とマルチプレイ完全互換）</p>
+    </header>
+
+    <section class="card cta-card">
+      <h2>配布パックをダウンロード</h2>
+      <p style="margin:0;color:var(--muted);">ZIP ファイルをダウンロードして Prism Launcher にドラッグ＆ドロップするか、インポート用 URL をそのまま貼り付けて導入できます。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="./Create-Chronicles-The-Endventure-2.0.0-Lite-Prism.zip" download>
+          ZIP をダウンロード（31.1 MiB）
+        </a>
+        <button class="btn btn-secondary" type="button" id="copyBtn">
+          Prism インポート用 URL をコピー
+        </button>
+      </div>
+      <div class="copied" id="copyStatus" aria-live="polite"></div>
+      <div class="meta-box">
+        <div><strong>Import URL:</strong> <span id="packUrl">https://takaisen.github.io/mc-endventure/Create-Chronicles-The-Endventure-2.0.0-Lite-Prism.zip</span></div>
+        <div style="margin-top:4px;"><strong>SHA-256:</strong> fdd22d369217aed34510a688efe2968495e83debfbf5b92493f735b02bfa1ca1</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Prism Launcher 導入手順</h2>
+      <ol class="steps">
+        <li>
+          <div class="step-title">Prism Launcher を準備する</div>
+          <div>公式サイト（<a href="https://prismlauncher.org/" target="_blank" rel="noopener noreferrer">prismlauncher.org</a>）から Prism Launcher をインストールし、右上のアカウント設定で Microsoft アカウント（Minecraft Java Edition）を連携します。</div>
+        </li>
+        <li>
+          <div class="step-title">パックをインポートする</div>
+          <div>左上の <code>インスタンスを追加</code> → <code>ZIP からインポート</code> を開き、ダウンロードした ZIP ファイルを選ぶか、上の「Prism インポート用 URL」を貼り付けて <strong>OK</strong> を押します（ZIP をウィンドウへ直接ドラッグ＆ドロップしても OK）。</div>
+        </li>
+        <li>
+          <div class="step-title">手動ダウンロード案内が出た場合（CurseForge の仕様）</div>
+          <div>一部の Mod でサードパーティ API ダウンロードが無効になっている場合、「手動ダウンロードが必要な Mod」画面が表示されます。<strong>「見つからないリンクを開く（Open Missing Links）」</strong> を押してブラウザでダウンロードし、そのまま <strong>OK</strong> を押すと自動で取り込まれます。</div>
+        </li>
+        <li>
+          <div class="step-title">Java とメモリ設定を確認する</div>
+          <div>追加されたインスタンスを右クリック → <code>編集</code> → <code>設定</code> → <code>Java</code> を開き、以下を設定します。
+            <div class="tip">
+              ・<strong>Java バージョン</strong>：<strong>Java 21</strong>（Prism Launcher の自動ダウンロードで OK）<br>
+              ・<strong>メモリ割り当て</strong>：最小 <code>2048 MiB</code> 〜 最大 <strong><code>6144 MiB</code></strong> 推奨<br>
+              ・PC の総メモリが 32 GB 以上でシェーダーを使う場合は最大 <code>8192 MiB</code> にすると快適です。
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="step-title">サーバーへ接続する</div>
+          <div>ゲームを起動したら <code>マルチプレイ</code> → <code>サーバーを追加</code> を開き、<strong>管理者から案内されたサーバーアドレス</strong>を入力して参加してください。</div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>軽量化の内容（公式 2.0.0 との違い）</h2>
+      <p style="margin:0 0 12px;color:var(--muted);">ゲーム内容・レシピ・クエスト・通信プロトコルは公式 <code>2.0.0</code> と <strong>100% 同一</strong>です。起動速度・メモリ消費・FPS だけを最適化しています。</p>
+      <details open>
+        <summary>適用済みの軽量化調整一覧</summary>
+        <ul class="diff-list">
+          <li><strong>推奨メモリ調整</strong>：<code>manifest.json</code> の推奨 RAM を <code>8192 MB</code> → <code>6144 MB</code> に変更</li>
+          <li><strong>ModernFix 最適化</strong>：<code>dynamic_resources</code> / <code>faster_item_rendering</code> / <code>compact_entity_models</code> / <code>deduplicate_location</code> / <code>deduplicate_climate_parameters</code> を有効化（メモリ約 1.5〜2 GB 削減・起動高速化）</li>
+          <li><strong>初期ビデオ設定</strong>：描画距離 <code>10</code>・演算距離 <code>6</code>・エンティティの影 <code>OFF</code>・パーティクル <code>減少</code>・バイオームブレンド <code>1</code>・FPS 上限 <code>120</code></li>
+          <li><strong>Iris シェーダー初期値</strong>：<code>OFF</code>（高性能 GPU をお使いの方はビデオ設定からいつでも ON にできます）</li>
+          <li><strong>Sodium Dynamic Lights 初期値</strong>：<code>OFF</code>（松明や発射物の動的ライティング負荷を軽減）</li>
+          <li><strong>その他</strong>：配布元の宣伝用 <code>servers.dat</code> を削除</li>
+        </ul>
+      </details>
+    </section>
+
+    <footer>
+      Original Modpack: Create Chronicles: The Endventure 2.0.0 by Reyals (CurseForge)
+    </footer>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+    const copyStatus = document.getElementById('copyStatus');
+    const packUrl = document.getElementById('packUrl').textContent.trim();
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(packUrl);
+        copyStatus.textContent = 'コピーしました！Prism Launcher の「ZIP からインポート」に貼り付けて使えます。';
+      } catch (e) {
+        const tmp = document.createElement('textarea');
+        tmp.value = packUrl;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        copyStatus.textContent = 'コピーしました！';
+      }
+      setTimeout(() => { copyStatus.textContent = ''; }, 4000);
+    });
+  </script>
+</body>
+</html>
